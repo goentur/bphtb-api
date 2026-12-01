@@ -23,8 +23,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         FacadesRateLimiter::for('bpn-api', function (Request $request) {
-            // Maksimal 10 request per menit per IP Address
             return Limit::perMinute(25)->by($request->ip());
+        });
+        RateLimiter::for('verifikasi-wa', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
         });
     }
 }
